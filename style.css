@@ -1,0 +1,153 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#0b3d2e; --green2:#0f5b43; --red:#c0392b; --red2:#e74c3c;
+  --gold:#f3c969; --gold2:#d4a72c; --cream:#fff8ec; --text:#f5efe2;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 50% -100px, rgba(243,201,105,.18), transparent 60%),
+    linear-gradient(180deg,#071f18 0%,#0b3d2e 45%,#082a20 100%);
+  color:var(--text); overflow-x:hidden; min-height:100vh;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+/* --- Гирлянда --- */
+.garland{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;display:flex;justify-content:space-around;pointer-events:none}
+.garland span{width:11px;height:15px;border-radius:50%;margin-top:16px;position:relative;animation:blink 1.6s infinite ease-in-out}
+.garland span::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:16px;background:rgba(255,255,255,.35)}
+.garland span:nth-child(6n+1){background:#ff5a4e;box-shadow:0 0 14px #ff5a4e}
+.garland span:nth-child(6n+2){background:#ffd166;box-shadow:0 0 14px #ffd166;animation-delay:.25s}
+.garland span:nth-child(6n+3){background:#4ade80;box-shadow:0 0 14px #4ade80;animation-delay:.5s}
+.garland span:nth-child(6n+4){background:#60a5fa;box-shadow:0 0 14px #60a5fa;animation-delay:.75s}
+.garland span:nth-child(6n+5){background:#f472b6;box-shadow:0 0 14px #f472b6;animation-delay:1s}
+.garland span:nth-child(6n){background:#fff;box-shadow:0 0 14px #fff;animation-delay:1.25s}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+
+/* --- Hero --- */
+.hero{
+  position:relative; text-align:center; padding:110px 20px 70px;
+  background:
+    linear-gradient(180deg, rgba(7,31,24,.45), rgba(7,31,24,.78)),
+    url('images/hero-new-year.jpg') center 35%/cover no-repeat;
+  box-shadow:inset 0 -60px 80px rgba(0,0,0,.45);
+}
+.hero-badge{
+  display:inline-block;background:rgba(192,57,43,.92);color:#fff;font-weight:700;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.35)
+}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;font-weight:900;margin:22px 0 8px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.script{font-family:'Marck Script',cursive;font-weight:400;color:var(--gold)}
+.hero h1 .script{font-size:1.18em}
+.hero-text{font-size:clamp(15px,2.2vw,19px);line-height:1.65;color:#ffeec9;max-width:680px;margin:14px auto 0;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.countdown{display:flex;gap:12px;justify-content:center;margin:32px 0 8px;flex-wrap:wrap}
+.count-box{
+  min-width:82px;padding:16px 10px 12px;border-radius:16px;
+  background:rgba(255,248,236,.96);color:#123528;box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 0 0 2px var(--gold)
+}
+.count-box b{font-size:32px;line-height:1;display:block}
+.count-box small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6d2b}
+.count-label{color:#ffd98a;font-weight:600;font-size:14px;margin-bottom:26px}
+.btn-main{
+  display:inline-block;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border:none;cursor:pointer;
+  font:700 16px 'Montserrat',sans-serif;padding:15px 30px;border-radius:999px;text-decoration:none;
+  box-shadow:0 10px 24px rgba(192,57,43,.5), inset 0 1px 0 rgba(255,255,255,.4);transition:.2s
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(192,57,43,.6)}
+
+/* --- Прогресс --- */
+.progress-wrap{max-width:1060px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:5}
+.progress-card{
+  background:linear-gradient(180deg,#fff8ec,#ffefcb);color:#173b2c;border-radius:24px;padding:26px 28px;
+  box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 0 0 2px var(--gold);border-top:6px solid var(--red)
+}
+.progress-head{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.progress-head h2{font-size:clamp(20px,3vw,27px);font-weight:800}
+.progress-head p{color:#5a6b60;margin-top:5px;font-size:15px}
+.progress-num{text-align:center;background:var(--green);color:#fff;border-radius:18px;padding:12px 20px;min-width:118px}
+.progress-num span{font-size:34px;font-weight:900;color:var(--gold);display:block;line-height:1}
+.progress-num small{font-size:12px;font-weight:600;opacity:.9}
+.progress-bar{height:18px;background:#e7dcc0;border-radius:999px;margin:20px 0 10px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.15)}
+#progressFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e74c3c,#f3c969,#2ecc71);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.progress-text{font-weight:700;color:#8a6d2b;font-size:15px}
+
+/* --- Секции --- */
+main{padding-bottom:20px}
+.wishes{max-width:1180px;margin:0 auto;padding:64px 20px 10px}
+.section-title{text-align:center;margin-bottom:36px}
+.section-title .ornament{font-size:22px;letter-spacing:6px}
+.section-title h2{font-size:clamp(28px,4.5vw,44px);font-weight:900;margin:8px 0 8px}
+.section-title p{color:#cfe6d8;font-size:16px}
+
+/* --- Карточки --- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{
+  background:linear-gradient(180deg,#fffaf0,#fff3d9);color:#173b2c;border-radius:22px;overflow:hidden;
+  box-shadow:0 16px 34px rgba(0,0,0,.35);border-top:6px solid var(--red);position:relative;
+  transition:transform .25s, box-shadow .25s;display:flex;flex-direction:column
+}
+.card:nth-child(even){border-top-color:var(--gold2)}
+.card:hover{transform:translateY(-7px) rotate(-.3deg);box-shadow:0 24px 44px rgba(0,0,0,.45)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-img::after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.num{
+  position:absolute;top:14px;left:14px;z-index:2;background:var(--red);color:#fff;font-weight:900;
+  font-size:15px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35)
+}
+.card:nth-child(even) .num{background:var(--gold2)}
+.stamp{
+  position:absolute;z-index:3;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-9deg) scale(0);
+  background:rgba(192,57,43,.95);color:#fff;font-weight:900;font-size:19px;padding:10px 18px;border-radius:10px;
+  border:3px dashed #fff;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.2,1.6,.4,1);white-space:nowrap
+}
+.card.done .stamp{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}
+.card.done{outline:3px solid #2ecc71;outline-offset:-3px}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.card:nth-child(even) .card-tag{color:#9a7b1e}
+.card-body h3{font-size:22px;font-weight:800;line-height:1.25}
+.card-body p{color:#46584c;line-height:1.65;font-size:15px;flex:1}
+.wish-btn{
+  margin-top:6px;align-self:flex-start;cursor:pointer;font:700 14px 'Montserrat',sans-serif;
+  padding:11px 18px;border-radius:999px;border:2px solid var(--green2);background:transparent;color:var(--green2);transition:.2s
+}
+.wish-btn:hover{background:var(--green2);color:#fff}
+.card.done .wish-btn{background:#2ecc71;border-color:#2ecc71;color:#fff}
+
+/* --- Письмо --- */
+.letter{max-width:760px;margin:56px auto 10px;padding:0 20px 30px;text-align:center}
+.letter-card{
+  background:#fff8ec;color:#173b2c;border-radius:26px;padding:38px 34px 34px;position:relative;
+  box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px dashed var(--gold2);outline:6px solid #fff8ec
+}
+.letter-emoji{font-size:46px}
+.letter-card h2{font-size:28px;font-weight:900;margin:6px 0 14px}
+.letter-card .script.big{font-size:34px;color:var(--red);display:block;margin-bottom:8px}
+.letter-card p{line-height:1.7;color:#46584c;margin-bottom:16px;font-size:16px}
+.letter-sign{font-weight:800;color:#173b2c !important}
+.letter-done{margin-top:16px;font-weight:800;color:#178a4c !important}
+
+footer{text-align:center;padding:34px 20px 44px;color:#bcd8c7;border-top:1px solid rgba(255,255,255,.12);margin-top:26px}
+footer p:first-child{font-weight:700;color:#ffe9b8}
+.footer-small{font-size:13px;margin-top:8px;opacity:.85}
+
+/* --- Конфетти --- */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.pop{position:absolute;font-size:22px;animation:popfly 1.4s ease-out forwards}
+@keyframes popfly{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(-170px) rotate(300deg) scale(1.4)}}
+.pop-fall{position:absolute;top:-30px;font-size:20px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .br{display:none}
+  .garland span{width:8px;height:11px}
+  .count-box{min-width:68px}
+  .count-box b{font-size:25px}
+  .hero{padding-top:92px}
+}
