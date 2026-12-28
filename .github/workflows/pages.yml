@@ -1,0 +1,58 @@
+name: Deploy GitHub Pages
+
+# Сайт статический (без сборки), поэтому деплой — просто публикация файлов.
+# Запускается после пуша в main (то есть после мержа PR) или вручную.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Не прерывать уже идущий деплой и не запускать два деплоя одновременно.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 🚀 Публикация на GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python (для проверки перед деплоем)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 🖼 Проверка сайта перед публикацией
+        run: python3 scripts/check_site.py
+
+      - name: 📦 Готовим папку сайта (_site)
+        run: |
+          mkdir -p _site/images
+          cp index.html style.css script.js _site/
+          cp images/*.jpg _site/images/
+          ls -R _site
+
+      - name: ⚙️ Настройка GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: ⬆️ Загрузка артефакта Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 🌐 Деплой на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
