@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# CI ничего не пишет в репозиторий — только читает.
+permissions:
+  contents: read
+
+# Новый запуск на той же ветке отменяет предыдущий незавершённый.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Проверка сайта
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node.js (для проверки JS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 🔍 Синтаксис JavaScript
+        run: node --check script.js
+
+      - name: 🖼 Проверка ссылок, картинок и карточек
+        run: python3 scripts/check_site.py
+
+      - name: 🌐 Smoke-тест сайта по HTTP
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for attempt in 1 2 3 4 5; do
+            curl -fsS http://127.0.0.1:8000/ >/dev/null && break
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:8000/ -o /tmp/index.html
+          curl -fsS http://127.0.0.1:8000/style.css -o /dev/null
+          curl -fsS http://127.0.0.1:8000/script.js -o /dev/null
+          for img in images/*.jpg; do
+            curl -fsS "http://127.0.0.1:8000/$img" -o /dev/null
+          done
+
+          grep -q "настольный теннис" /tmp/index.html
+          grep -q "Погулять с мамой" /tmp/index.html
+          echo "✅ Главная, стили, скрипт и все картинки отвечают 200"
