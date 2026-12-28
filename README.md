@@ -44,7 +44,6 @@ python3 -m http.server 8000 --bind 0.0.0.0
 python3 scripts/check_site.py
 ```
 
-> ⚠️ Для публикации на Pages один раз нужно включить её в настройках репозитория:
-> **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-> После этого каждый мерж в `main` будет автоматически обновлять сайт:
-> `https://artignat2000.github.io/Presents/`
+> ✅ GitHub Pages уже включён (**Settings → Pages → Source: GitHub Actions**),
+> сайт опубликован: **https://artignat2000.github.io/Presents/**
+> Каждый мерж в `main` автоматически обновляет его через workflow `pages.yml`.
