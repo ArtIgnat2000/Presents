@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Мои желания на Новый 2027 год</title>
+<meta name="description" content="Новогодний список желаний: Apple Watch 10, гости, поездка в Солнечногорск, теннис и прогулка с мамой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Гирлянда -->
+<div class="garland" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🎄 Новый год уже близко &nbsp;•&nbsp; 2027</div>
+    <h1>Мои желания<br><span class="script">на Новый год</span></h1>
+    <p class="hero-text">Шесть простых и очень важных желаний — про здоровье, друзей,<br class="br">путешествия, спорт и самых близких людей рядом.</p>
+
+    <div class="countdown" aria-label="До Нового года осталось">
+      <div class="count-box"><b id="d">--</b><small>дней</small></div>
+      <div class="count-box"><b id="h">--</b><small>часов</small></div>
+      <div class="count-box"><b id="m">--</b><small>минут</small></div>
+      <div class="count-box"><b id="s">--</b><small>секунд</small></div>
+    </div>
+    <p class="count-label">⏳ до Нового 2027 года</p>
+
+    <a class="btn-main" href="#wishes">🎁 Смотреть желания ↓</a>
+  </div>
+</header>
+
+<main>
+  <!-- Прогресс -->
+  <section class="progress-wrap">
+    <div class="progress-card">
+      <div class="progress-head">
+        <div>
+          <h2>✨ Волшебство в действии</h2>
+          <p>Нажимайте «Это сбылось!» на карточке — и следите, как список превращается в реальность</p>
+        </div>
+        <div class="progress-num"><span id="doneCount">0</span><small>из 6 сбылось</small></div>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <p id="progressText" class="progress-text">Вперёд — к исполнению желаний! 🎅</p>
+    </div>
+  </section>
+
+  <!-- Желания -->
+  <section id="wishes" class="wishes">
+    <div class="section-title">
+      <div class="ornament">🎄 🎁 🎄</div>
+      <h2>Мой новогодний список</h2>
+      <p>Каждое желание — с картинкой, мечтой и верой в чудо</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- 1 -->
+      <article class="card" data-id="watch">
+        <div class="card-img">
+          <img src="images/apple-watch.jpg" alt="Apple Watch 10 на праздничном столе">
+          <span class="num">01</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">⌚ Технологии мечты</div>
+          <h3>Apple Watch 10</h3>
+          <p>Смарт-часы, которые всегда рядом: следить за здоровьем и активностью, не пропускать важное и встречать новый год в ритме движения.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card" data-id="guests">
+        <div class="card-img">
+          <img src="images/friends-visiting.jpg" alt="Друзья в гостях за праздничным столом">
+          <span class="num">02</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">🏠 Гости и друзья</div>
+          <h3>Ходить и приглашать в гости</h3>
+          <p>Больше живого общения: чай, разговоры до вечера, смех у ёлки. Ходить в гости к близким — и самому с радостью встречать гостей дома.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card" data-id="cardholder">
+        <div class="card-img">
+          <img src="images/card-holder.jpg" alt="Кардхолдер Apple с банковскими картами">
+          <span class="num">03</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">💳 Маленькая радость</div>
+          <h3>Кардхолдер от Apple</h3>
+          <p>Стильный и удобный кардхолдер от Apple — минимум лишнего, только самое нужное. Красивый аксессуар на каждый день.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card" data-id="solnechnogorsk">
+        <div class="card-img">
+          <img src="images/solnechnogorsk.jpg" alt="Зимний Солнечногорск и озеро Сенеж">
+          <span class="num">04</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">🚗 Поездка мечты</div>
+          <h3>Поехать в Солнечногорск</h3>
+          <p>Зимняя поездка в Солнечногорск: снег, прогулки у озера Сенеж, тихие улочки и ощущение маленького путешествия — недалеко, но так по-новогоднему.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card" data-id="tennis">
+        <div class="card-img">
+          <img src="images/tennis.jpg" alt="Игра в теннис в спортивном зале зимой">
+          <span class="num">05</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">🎾 Спорт и драйв</div>
+          <h3>Поиграть где-то в теннис</h3>
+          <p>Взять ракетку и сыграть партию — в зале или на корте. Движение, азарт и хорошая компания. Просто поиграть в теннис по-настоящему.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card card-mom" data-id="mom">
+        <div class="card-img">
+          <img src="images/walk-with-mom.jpg" alt="Прогулка с мамой в зимнем парке">
+          <span class="num">06</span><span class="stamp">Сбылось! 🎉</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">❤️ Самое главное</div>
+          <h3>Погулять с мамой</h3>
+          <p>Самое тёплое желание из списка: неспешная прогулка с мамой по зимнему парку, разговор обо всём на свете — и просто побыть рядом.</p>
+          <button class="wish-btn" type="button">✨ Это сбылось!</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Письмо Деду Морозу -->
+  <section class="letter">
+    <div class="letter-card">
+      <div class="letter-emoji">🎅</div>
+      <h2>Письмо Деду Морозу</h2>
+      <p class="script big">Дорогой Дедушка Мороз!</p>
+      <p>В новом году я загадываю не только подарки, но и впечатления: встречи с друзьями, поездку, спорт и время с мамой. Пусть всё задуманное сбудется — у меня и у всех, кто читает этот список.</p>
+      <p class="letter-sign">С Новым годом! 🎄✨</p>
+      <button id="letterBtn" class="btn-main" type="button">✉️ Отправить Деду Морозу</button>
+      <p id="letterDone" class="letter-done" hidden>✅ Письмо улетело в Великий Устюг! Ждём чуда…</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>🎄 Мои желания на Новый 2027 год 🎁 &nbsp;•&nbsp; Сделано с верой в чудо ✨</p>
+  <p class="footer-small">Снег идёт, ёлка сверкает, а желания уже на пути к исполнению</p>
+</footer>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
